@@ -313,15 +313,11 @@ body {
 /* BULLET */
 
 .skills li::before {
-    content: "â€¢";
-
+    content: "\2022";
     position: absolute;
-
     left: 0;
     top: 0;
-
     color: var(--primary);
-
     font-weight: 700;
 }
 
