@@ -313,7 +313,7 @@ body {
 /* BULLET */
 
 .skills li::before {
-    content: "•";
+    content: "â€¢";
 
     position: absolute;
 
@@ -1059,4 +1059,209 @@ a {
     margin-bottom: 0;
     padding-bottom: 0;
     border-bottom: none;
+}
+
+
+
+/* =========================================================
+   FINAL PRINT LAYOUT OPTIMIZATION
+   Target: compact, readable two-page A4 CV
+   Append-only overrides; preserves the existing screen design.
+   ========================================================= */
+
+@media print {
+
+    @page {
+        size: A4;
+        margin: 0.35in 0.40in;
+    }
+
+    html,
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        font-size: 9.2pt;
+        line-height: 1.32;
+    }
+
+    .cv {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Compact header without changing its structure */
+    .header {
+        margin-bottom: 10px !important;
+        padding-bottom: 8px !important;
+    }
+
+    .name {
+        font-size: 25pt !important;
+        line-height: 1.0 !important;
+    }
+
+    .job-title {
+        margin: 4px 0 6px !important;
+        font-size: 9.8pt !important;
+        line-height: 1.2 !important;
+    }
+
+    .contact {
+        font-size: 8.1pt !important;
+        line-height: 1.4 !important;
+    }
+
+    .contact-row + .contact-row {
+        margin-top: 1px !important;
+    }
+
+    /* Reduce vertical gaps between sections */
+    .section {
+        margin-top: 8px !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+    }
+
+    .section-title {
+        margin: 0 0 5px !important;
+        padding-bottom: 3px !important;
+        font-size: 9.8pt !important;
+        line-height: 1.15 !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+    }
+
+    .summary {
+        font-size: 8.8pt !important;
+        line-height: 1.35 !important;
+    }
+
+    /* Skills */
+    .skills {
+        column-gap: 16px !important;
+        row-gap: 2px !important;
+    }
+
+    .skills li {
+        font-size: 8.4pt !important;
+        line-height: 1.25 !important;
+    }
+
+    /* Entries can flow across pages instead of creating large gaps.
+       Individual headings are kept with the following content. */
+    .entry {
+        margin-bottom: 5px !important;
+        padding: 0 0 4px 9px !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+    }
+
+    .entry-header {
+        font-size: 8.9pt !important;
+        line-height: 1.25 !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+    }
+
+    .entry-meta {
+        font-size: 8.2pt !important;
+    }
+
+    .details {
+        margin: 2px 0 0 13px !important;
+    }
+
+    .details li {
+        margin-bottom: 1px !important;
+        padding-left: 1px !important;
+        font-size: 8.3pt !important;
+        line-height: 1.25 !important;
+        orphans: 2;
+        widows: 2;
+    }
+
+    /* Education */
+    .education-item {
+        margin-bottom: 5px !important;
+        padding-bottom: 4px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .education-item p {
+        margin-top: 2px !important;
+        font-size: 8.4pt !important;
+        line-height: 1.25 !important;
+    }
+
+    /* Publications */
+    .publication-title {
+        margin-bottom: 2px !important;
+        font-size: 8.9pt !important;
+        line-height: 1.25 !important;
+    }
+
+    .publication-info {
+        margin-bottom: 2px !important;
+        font-size: 8.2pt !important;
+        line-height: 1.25 !important;
+    }
+
+    .publication-doi {
+        margin-top: 3px !important;
+        font-size: 8.1pt !important;
+    }
+
+    /* Honors / certifications */
+    .certification-item {
+        gap: 8px !important;
+        margin-bottom: 5px !important;
+        padding: 0 0 4px 9px !important;
+        font-size: 8.3pt !important;
+        line-height: 1.25 !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    /* References */
+    .references {
+        gap: 16px !important;
+        margin-top: 1px !important;
+    }
+
+    .reference {
+        padding-left: 9px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .reference-name {
+        margin-bottom: 2px !important;
+        font-size: 8.7pt !important;
+        line-height: 1.2 !important;
+    }
+
+    .reference-details {
+        font-size: 8.1pt !important;
+        line-height: 1.3 !important;
+    }
+
+    .strengths {
+        padding: 5px 8px !important;
+        font-size: 8.3pt !important;
+        line-height: 1.35 !important;
+    }
+
+    /* Prevent headings and short text lines from being stranded */
+    h1, h2, h3, p {
+        orphans: 2;
+        widows: 2;
+    }
+
+    a {
+        text-decoration: none !important;
+    }
 }
